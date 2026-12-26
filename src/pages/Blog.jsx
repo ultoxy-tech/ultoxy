@@ -823,18 +823,18 @@ export default function Blog() {
                         <p className="ins-lead-summary">{item.summary}</p>
 
                         {/* Interactive Bundle Reduction Bar */}
-                        <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '14px', padding: '1rem', margin: '1rem 0' }}>
-                          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px', fontSize: '0.74rem', fontFamily: 'monospace', fontWeight: 600 }}>
+                        <div className="ins-bundle-box">
+                          <div className="ins-bundle-header">
                             <span>Client JavaScript Footprint</span>
-                            <span style={{ color: '#8b5cf6' }}>-38.4% Shaved</span>
+                            <span style={{ color: '#a78bfa' }}>-38.4% Shaved</span>
                           </div>
-                          <div style={{ height: '8px', background: '#e2e8f0', borderRadius: '4px', overflow: 'hidden' }}>
+                          <div className="ins-bundle-track">
                             <div style={{ width: '61.6%', height: '100%', background: 'linear-gradient(90deg, #8b5cf6, #c084fc)' }} />
                           </div>
                         </div>
 
                         <div className="ins-lead-footer-row" style={{ marginTop: 'auto' }}>
-                          <span style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 600 }}>
+                          <span style={{ fontSize: '0.78rem', color: 'var(--ins-text-secondary)', fontWeight: 600 }}>
                             By {item.author.name}
                           </span>
                           <button
@@ -909,7 +909,7 @@ export default function Blog() {
                         </div>
 
                         <div className="ins-lead-footer-row" style={{ marginTop: 'auto' }}>
-                          <span style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 600 }}>
+                          <span style={{ fontSize: '0.78rem', color: 'var(--ins-text-secondary)', fontWeight: 600 }}>
                             By {item.author.name}
                           </span>
                           <button
@@ -1111,7 +1111,7 @@ export default function Blog() {
                   <span className="ins-tag-lead" style={{ fontSize: '0.65rem' }}>
                     {selectedArticle.category}
                   </span>
-                  <span style={{ fontSize: '0.75rem', color: '#64748b', fontFamily: 'monospace' }}>
+                  <span style={{ fontSize: '0.75rem', color: 'var(--ins-text-muted)', fontFamily: 'monospace' }}>
                     {selectedArticle.readTime}
                   </span>
                 </div>
@@ -1139,7 +1139,7 @@ export default function Blog() {
                 <p className="ins-modal-article-lead">{selectedArticle.subtitle}</p>
 
                 {/* Author Card inside Modal */}
-                <div className="ins-author-card" style={{ marginBottom: '2rem', paddingBottom: '1.25rem', borderBottom: '1px solid #e7ebf2' }}>
+                <div className="ins-author-card" style={{ marginBottom: '2rem', paddingBottom: '1.25rem', borderBottom: '1px solid var(--ins-border-light)' }}>
                   <div className="ins-author-avatar-frame">
                     <img
                       src={resolveAsset(selectedArticle.author.avatar)}
@@ -1235,13 +1235,7 @@ export default function Blog() {
               <motion.div
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                style={{
-                  color: '#008767',
-                  fontFamily: 'monospace',
-                  fontSize: '0.82rem',
-                  fontWeight: 600,
-                  marginBottom: '1rem',
-                }}
+                className="ins-sub-success"
               >
                 ✓ You are on the dispatch list. Next issue lands in your inbox.
               </motion.div>
@@ -1249,11 +1243,11 @@ export default function Blog() {
 
             <div className="ins-sub-guarantee">
               Direct consultation inquiries: Call Mr. Rameshwar Pawar (
-              <a href="tel:+917776824564" style={{ color: '#006cff', textDecoration: 'none' }}>
+              <a href="tel:+917776824564" style={{ color: 'var(--ins-accent-blue)', textDecoration: 'none' }}>
                 +91 77768 24564
               </a>
               ) or Mr. Krishna Thore (
-              <a href="tel:+917030599317" style={{ color: '#006cff', textDecoration: 'none' }}>
+              <a href="tel:+917030599317" style={{ color: 'var(--ins-accent-blue)', textDecoration: 'none' }}>
                 +91 70305 99317
               </a>
               )

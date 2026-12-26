@@ -1261,3 +1261,163 @@
     font-size: 0.7rem;
   }
 }
+
+.ins-bundle-box {
+  background: var(--ins-bg-secondary);
+  border: 1px solid var(--ins-border-light);
+  border-radius: 14px;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+
+.ins-bundle-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 0.74rem;
+  font-family: var(--font-mono, monospace);
+  font-weight: 600;
+  color: var(--ins-text-primary);
+}
+
+.ins-bundle-track {
+  height: 8px;
+  background: var(--ins-border-light);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.ins-sub-success {
+  color: #008767;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+/* ===================================================================
+   MIDNIGHT AURORA DARK THEME OVERRIDES ([data-theme='dark'])
+   =================================================================== */
+[data-theme='dark'] {
+  --ins-bg-main: #070913;
+  --ins-bg-secondary: #0d1222;
+  --ins-bg-tertiary: #131b31;
+  --ins-text-primary: #f8fafc;
+  --ins-text-secondary: #cbd5e1;
+  --ins-text-muted: #94a3b8;
+  --ins-border-light: rgba(148, 163, 184, 0.18);
+  --ins-border-subtle: rgba(148, 163, 184, 0.12);
+  --ins-accent-blue: #38bdf8;
+}
+
+[data-theme='dark'] .ins-hero-section {
+  background: radial-gradient(120% 120% at 50% 0%, #0d1222 0%, #070913 100%);
+}
+
+[data-theme='dark'] .ins-lead-section,
+[data-theme='dark'] .ins-lab-section {
+  background-color: var(--ins-bg-main);
+}
+
+[data-theme='dark'] .ins-title-accent {
+  background: linear-gradient(135deg, #38bdf8 0%, #00ffc6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+[data-theme='dark'] .ins-blueprint-canvas {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.25) 1.1px, transparent 1.1px);
+  opacity: 0.35;
+}
+
+[data-theme='dark'] .ins-eyebrow-pill,
+[data-theme='dark'] .ins-telemetry-ribbon {
+  background: rgba(19, 27, 49, 0.88);
+  border-color: rgba(148, 163, 184, 0.24);
+  box-shadow: 0 8px 24px -4px rgba(2, 6, 23, 0.55);
+}
+
+[data-theme='dark'] .ins-telem-item,
+[data-theme='dark'] .ins-takeaways-heading,
+[data-theme='dark'] .ins-ba-title,
+[data-theme='dark'] .ins-modal-sec-body {
+  color: #cbd5e1;
+}
+
+[data-theme='dark'] .ins-takeaway-item,
+[data-theme='dark'] .ins-ba-label,
+[data-theme='dark'] .ins-lab-tech-note {
+  color: #cbd5e1;
+}
+
+[data-theme='dark'] .ins-search-input,
+[data-theme='dark'] .ins-filter-chip,
+[data-theme='dark'] .ins-sub-input {
+  background-color: #131b31;
+  border-color: rgba(148, 163, 184, 0.24);
+  color: #f8fafc;
+}
+
+[data-theme='dark'] .ins-search-input::placeholder,
+[data-theme='dark'] .ins-sub-input::placeholder {
+  color: #94a3b8;
+}
+
+[data-theme='dark'] .ins-filter-chip.is-active,
+[data-theme='dark'] .ins-lead-read-btn,
+[data-theme='dark'] .ins-sub-submit-btn {
+  background: linear-gradient(135deg, #006cff 0%, #4f46e5 100%);
+  box-shadow: 0 8px 22px rgba(0, 108, 255, 0.35);
+}
+
+[data-theme='dark'] .ins-lead-card,
+[data-theme='dark'] .ins-horizontal-case-card,
+[data-theme='dark'] .ins-tech-column-card,
+[data-theme='dark'] .ins-whiteboard-card,
+[data-theme='dark'] .ins-modal-card,
+[data-theme='dark'] .ins-sub-card {
+  background: linear-gradient(145deg, #0d1222 0%, #11182c 100%);
+  border-color: rgba(148, 163, 184, 0.18);
+  box-shadow: 0 20px 50px -10px rgba(2, 6, 23, 0.65);
+}
+
+[data-theme='dark'] .ins-takeaways-box,
+[data-theme='dark'] .ins-before-after-matrix,
+[data-theme='dark'] .ins-bundle-box {
+  background-color: #090d16;
+  border-color: rgba(148, 163, 184, 0.18);
+}
+
+[data-theme='dark'] .ins-ba-row {
+  background-color: #131b31;
+  border-color: rgba(148, 163, 184, 0.18);
+}
+
+[data-theme='dark'] .ins-val-after,
+[data-theme='dark'] .ins-speedup-tag,
+[data-theme='dark'] .ins-sub-success {
+  color: #00ffc6;
+}
+
+[data-theme='dark'] .ins-author-avatar-frame {
+  border-color: #1e293b;
+}
+
+[data-theme='dark'] .ins-wb-quote {
+  color: #e2e8f0;
+}
+
+[data-theme='dark'] .ins-lab-item-card:hover,
+[data-theme='dark'] .ins-lab-item-card.is-expanded {
+  background-color: #131b31;
+  border-color: #38bdf8;
+}
+
+[data-theme='dark'] .ins-modal-header {
+  background-color: #0d1222;
+}
+
+[data-theme='dark'] .ins-modal-close-btn:hover {
+  background-color: #006cff;
+  border-color: #006cff;
+}
