@@ -226,8 +226,8 @@ const INDUSTRY_VERTICALS = [
     id: 'education',
     icon: GraduationCap,
     title: 'Education & EdTech',
-    proof: 'Saint Monica, IMS ERP & ExamTrax',
-    desc: 'School portals, institute management ERPs, and automated online examination engines.',
+    proof: 'Sutawane Group, VR Academy Hub, Saint Monica & ExamTrax',
+    desc: 'Multi-branch coaching ERPs with fee/expense finance, role-based access, school portals, and online exams.',
     accent: '#7c3aed',
     gradient: 'linear-gradient(135deg, #7c3aed 0%, #ec4899 100%)',
   },
@@ -820,7 +820,7 @@ export default function Services() {
               <span className="gradient-text">Every High-Growth Sector</span>
             </h2>
             <p className="srv-sec-subtitle">
-              Backed by 11+ live production deployments across Maharashtra and
+              Backed by 17+ live production deployments across Maharashtra and
               beyond.
             </p>
           </motion.div>

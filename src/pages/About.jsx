@@ -145,7 +145,7 @@ const TIMELINE_MILESTONES = [
     badge: 'GLOBAL PRODUCTION',
     theme: 'pink',
     desc: 'Expanded into international machinery showcases for Kärcher Industrial Equipment, precision engineering for Dynaxcel, and high-trust FinTech platforms for Money Trust.',
-    deliverables: ['Industrial Equipment Showcase', 'High-Trust FinTech Calculators', '13+ Live Production Deployments'],
+    deliverables: ['Sutawane Group Multi-Branch ERP', 'Industrial Equipment Showcase', '17+ Live Production Deployments'],
   },
   {
     phase: 'PHASE 05',
@@ -277,7 +277,7 @@ export default function About() {
             transition={{ duration: 0.75, delay: 0.16, ease: EASE_OUT_EXPO }}
           >
             <div className="abt-metric-box">
-              <span className="abt-metric-number">13+</span>
+              <span className="abt-metric-number">17+</span>
               <span className="abt-metric-caption">Live Production Deployments</span>
             </div>
             <div className="abt-metric-divider" />
@@ -1146,7 +1146,7 @@ export default function About() {
                   <ArrowUpRight size={17} />
                 </Link>
                 <Link to="/projects" className="abt-btn-secondary">
-                  <span>Explore Our 13+ Deployments</span>
+                  <span>Explore Our 17+ Deployments</span>
                   <ArrowRight size={16} />
                 </Link>
               </div>

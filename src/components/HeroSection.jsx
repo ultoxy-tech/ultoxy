@@ -70,7 +70,7 @@ const heroShowcaseModules = [
     subtitle: 'Real Estate • Transport • Institute & Exam ERP',
     metricValue: '+300%',
     metricLabel: 'Workflow Speedup',
-    clientHighlight: 'Sai Land Developers ERP & Patel Transport ERP',
+    clientHighlight: 'Sutawane Group Software, Sai Land ERP & Patel Transport ERP',
     accentFrom: '#ec4899',
     accentTo: '#f59e0b',
     bars: [70, 84, 91, 96, 100],
@@ -108,7 +108,7 @@ const heroShowcaseModules = [
 ]
 
 const heroQuickStats = [
-  { value: '11+', label: 'Live Client Systems', icon: Layers },
+  { value: '17+', label: 'Live Client Systems', icon: Layers },
   { value: '5', label: 'Core Tech Practices', icon: Code2 },
   { value: '99%', label: 'Performance Standard', icon: Activity },
   { value: '100%', label: 'Client Satisfaction', icon: Award },
@@ -277,7 +277,7 @@ export default function HeroSection() {
 
               <Link to="/projects" className="hero__btn-secondary">
                 <span className="hero__btn-live-dot" aria-hidden="true" />
-                <span>Explore 11+ Live Systems</span>
+                <span>Explore 17+ Live Systems</span>
                 <ArrowUpRight size={16} strokeWidth={2.2} className="hero__btn-sec-arrow" />
               </Link>
             </div>
@@ -310,7 +310,7 @@ export default function HeroSection() {
                   <Zap size={16} strokeWidth={2.4} />
                 </span>
                 <div className="hero__float-copy">
-                  <span className="hero__float-val">11+ Live Systems</span>
+                  <span className="hero__float-val">17+ Live Systems</span>
                   <span className="hero__float-lbl">Web, Mobile &amp; ERP</span>
                 </div>
               </motion.div>

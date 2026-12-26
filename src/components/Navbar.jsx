@@ -728,7 +728,7 @@ export default function Navbar() {
                             <ArrowRight size={15} strokeWidth={2.3} />
                           </Link>
                           <Link to="/projects" className="mega-spotlight__secondary">
-                            <span>View All 11+ Live Client Systems</span>
+                            <span>View All 17+ Live Client Systems</span>
                             <ArrowUpRight size={14} strokeWidth={2.3} />
                           </Link>
                         </div>
@@ -1086,7 +1086,7 @@ export default function Navbar() {
                 {filteredProjects.length > 0 && (
                   <div className="cmd-modal__group">
                     <span className="cmd-modal__group-title">
-                      VERIFIED CLIENT SYSTEMS (11+ DELIVERED)
+                      VERIFIED CLIENT SYSTEMS (17+ DELIVERED)
                     </span>
                     <div className="cmd-modal__grid-2">
                       {filteredProjects.map((proj) => (

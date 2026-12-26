@@ -522,7 +522,7 @@ export default function HomeSections() {
                     className="telemetry-stat"
                     variants={cardFadeUpVariants}
                   >
-                    <strong>11+</strong>
+                    <strong>{companyInfo.stats.projectsDelivered}</strong>
                     <span>Live Systems</span>
                   </motion.div>
                   <motion.div
@@ -851,7 +851,7 @@ export default function HomeSections() {
       </section>
 
       {/* =====================================================================
-          SECTION 5: FEATURED PROJECTS CAROUSEL SLIDER (11+ DEPLOYMENTS)
+          SECTION 5: FEATURED PROJECTS CAROUSEL SLIDER (17+ DEPLOYMENTS)
           (Original Layout #4: Single-Row Interactive Carousel Slider)
           ===================================================================== */}
       <section className="home-sec home-projects-sec" id="our-projects">
@@ -865,7 +865,7 @@ export default function HomeSections() {
           >
             <motion.div className="sec-eyebrow" variants={headerChildVariants}>
               <Rocket size={14} className="sec-eyebrow-icon" />
-              <span>OUR PROJECTS • 11+ PRODUCTION DEPLOYMENTS</span>
+              <span>OUR PROJECTS • {companyInfo.stats.projectsDelivered} PRODUCTION DEPLOYMENTS</span>
             </motion.div>
             <motion.h2 className="sec-title" variants={headerChildVariants}>
               Real-World{' '}

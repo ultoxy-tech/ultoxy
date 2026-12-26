@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   ExternalLink,
@@ -11,14 +11,11 @@ import {
   Compass,
   PhoneCall,
   Smartphone,
+  Monitor,
   CreditCard,
   UserCheck,
   GraduationCap,
   CheckCircle2,
-  Layers,
-  Building2,
-  Truck,
-  ShoppingBag,
   Zap,
   ChevronLeft,
   ChevronRight,
@@ -29,6 +26,8 @@ import {
 } from 'lucide-react'
 import SEO from '../components/SEO'
 import { seoConfig, portfolioProjects, companyInfo } from '../data/companyData'
+import { androidApplications } from '../data/androidAppsData'
+import DesktopSoftwareShowcase from '../components/DesktopSoftwareShowcase'
 import './Projects.css'
 
 const EASE_OUT_EXPO = [0.22, 1, 0.36, 1]
@@ -187,7 +186,7 @@ const resolveAsset = (p) =>
     ? `${import.meta.env.BASE_URL || '/'}${p.replace(/^\//, '')}`
     : p
 
-// 4 Signature Exhibition Tracks for the 3D Constellation
+// 5 Signature Exhibition Tracks for the 3D Constellation
 const RAW_EXHIBITION_TRACKS = [
   {
     id: 'track-real-estate',
@@ -321,6 +320,39 @@ const RAW_EXHIBITION_TRACKS = [
       badge: 'FINTECH',
     },
   },
+  {
+    id: 'track-academy-suite',
+    code: '05',
+    label: 'VR Academy & Sutawane ERP',
+    tagline: 'Trading Portal, CRM & Multi-Branch Finance',
+    center: {
+      title: 'Sutawane Group Software',
+      category: 'Multi-Branch Classes ERP',
+      code: 'SUTAWANE-ERP-03',
+      url: '173.249.33.152:8080',
+      image: '/projects/sutawane-group-software.jpg',
+      tags: ['Financial ERP', 'Multi-Branch', 'Role & Permissions'],
+      badge: 'MULTI-BRANCH ERP',
+    },
+    left: {
+      title: 'VR Academy Hub',
+      category: 'Trading Academy Web',
+      code: 'VRACADEMY-WEB-02',
+      url: 'vracademyhub.com/en/',
+      image: '/projects/vracademy-website.jpg',
+      tags: ['Trading Education', 'Multi-Language', 'Dynamic Web'],
+      badge: 'TRADING PORTAL',
+    },
+    right: {
+      title: 'VR Academy Hub CRM',
+      category: 'Academy CRM Software',
+      code: 'VRACADEMY-CRM-08',
+      url: 'vracademyhub.com/en/software',
+      image: '/projects/vracademy-crm.jpg',
+      tags: ['Enrollments & Batches', 'Lead Pipeline', 'Fee Billing'],
+      badge: 'CUSTOM CRM',
+    },
+  },
 ]
 
 const EXHIBITION_TRACKS = RAW_EXHIBITION_TRACKS.map((t) => ({
@@ -398,154 +430,6 @@ const ULTRACOACH_MODULES = [
   },
 ]
 
-// Industry Vertical Matrix Tabs
-const RAW_INDUSTRY_VERTICALS = [
-  {
-    id: 'real-estate',
-    name: 'Real Estate & Land',
-    badge: '2 Systems',
-    icon: Building2,
-    projects: [
-      {
-        title: 'Sai Land Developers (Web)',
-        category: 'Residential & Commercial Portal',
-        image: '/projects/sld-website.png',
-        link: 'https://sailanddevelopers.com/',
-        summary: 'Dynamic real estate portal showcasing residential plots, layout maps, and customer lead inquiries.',
-        tech: ['React', 'Django REST', 'Dynamic CMS'],
-      },
-      {
-        title: 'Sai Land Developers (ERP)',
-        category: 'Custom Enterprise ERP Software',
-        image: '/projects/sld-website-erp.png',
-        link: 'https://sailanddevelopers.com/',
-        summary: 'Comprehensive plot booking, installment schedule tracking, customer ledgers, and reporting software.',
-        tech: ['Custom ERP', 'Python SQL', 'Financial Ledger'],
-      },
-    ],
-  },
-  {
-    id: 'edtech',
-    name: 'EdTech & Academics',
-    badge: '4 Systems',
-    icon: GraduationCap,
-    projects: [
-      {
-        title: 'Ultra Coach Matrix',
-        category: 'School & Coaching Institute ERP',
-        image: '/projects/ultracoachmatrix-logo.png',
-        link: 'https://ultracoachmatrix.in/',
-        summary: 'All-in-one institute ERP managing admissions, fees, biometric attendance, exams, and student-teacher mobile apps.',
-        tech: ['React 19', 'Django REST', 'Flutter Mobile'],
-      },
-      {
-        title: 'ExamTrax Examination SaaS',
-        category: 'Timed Online Testing Software',
-        image: '/projects/exam-trax-website.png',
-        link: 'https://examtrax.pythonanywhere.com/',
-        summary: 'End-to-end online examination, question bank scheduling, automated grading, and student performance analytics.',
-        tech: ['EdTech SaaS', 'Exam Engine', 'Analytics'],
-      },
-      {
-        title: 'Saint Monica International School',
-        category: 'Academic Institution Portal',
-        image: '/projects/smis-website.png',
-        link: 'http://www.saintmonicainternationalschool.com',
-        summary: 'User-friendly educational portal representing academic programs, online admissions, and campus activities.',
-        tech: ['Education CMS', 'Responsive UI', 'SEO Schema'],
-      },
-      {
-        title: 'Institute Management System (IMS)',
-        category: 'Web-Based Academic ERP',
-        image: '/projects/ims-erp.png',
-        link: 'https://ims.pythonanywhere.com/',
-        summary: 'Cloud-based academic ERP covering student admissions, fee registers, timetable scheduling, and staff records.',
-        tech: ['Role-Based RBAC', 'Cloud Database', 'Django'],
-      },
-    ],
-  },
-  {
-    id: 'logistics',
-    name: 'Fleet Logistics & B2B',
-    badge: '3 Systems',
-    icon: Truck,
-    projects: [
-      {
-        title: 'Patel Transport ERP',
-        category: 'Transport & Fleet Management',
-        image: '/projects/patel-transport-website.png',
-        link: null,
-        summary: 'Fleet dispatch software streamlining consignment booking, trip manifests, driver allowances, and B2B billing.',
-        tech: ['Fleet Dispatch', 'Automated Invoicing', 'Cloud ERP'],
-      },
-      {
-        title: 'Dynaxcel Engineers',
-        category: 'Industrial Engineering Showcase',
-        image: '/projects/dynaxcel-website.png',
-        link: 'https://dynaxcel.pythonanywhere.com/',
-        summary: 'B2B engineering showcase highlighting precision heavy manufacturing, equipment catalogs, and client inquiries.',
-        tech: ['Industrial Portal', 'B2B Catalog', 'Django'],
-      },
-      {
-        title: 'Saiganga Enterprises',
-        category: 'Corporate B2B Catalog Portal',
-        image: '/projects/se-website.png',
-        link: null,
-        summary: 'Corporate enterprise website showcasing industrial product catalogs, specifications, and customer orders.',
-        tech: ['Corporate Web', 'Fast Responsive UI', 'Catalog'],
-      },
-    ],
-  },
-  {
-    id: 'commerce',
-    name: 'Commerce & FinTech',
-    badge: '4 Systems',
-    icon: ShoppingBag,
-    projects: [
-      {
-        title: 'Kärcher Industrial Equipment',
-        category: 'Global Cleaning Machinery Portal',
-        image: '/projects/porfolio-karcher.jpg',
-        link: null,
-        summary: 'Heavy-duty industrial cleaning machinery showcase with customer inquiry workflows and product documentation.',
-        tech: ['Equipment Showcase', 'Industrial B2B', 'Corporate'],
-      },
-      {
-        title: 'Gujarati Youth Association (GYA)',
-        category: 'Event E-Commerce & Ticketing',
-        image: '/projects/gya-e-commerce.png',
-        link: 'https://gya.pythonanywhere.com/',
-        summary: 'High-volume community event registration, online ticketing, member directory sync, and automated receipts.',
-        tech: ['E-Commerce', 'Payment Gateway', 'QR Ticketing'],
-      },
-      {
-        title: 'Money Trust FinTech',
-        category: 'Financial Services Portal',
-        image: '/projects/money-trust-website.png',
-        link: 'https://moneytrust.pythonanywhere.com/',
-        summary: 'High-trust financial digital platform with loan calculators, service discovery, and secure inquiry workflows.',
-        tech: ['FinTech UI/UX', 'Trust Architecture', 'Security'],
-      },
-      {
-        title: 'Shri Sai Multiservices',
-        category: 'Digital Service Gateway',
-        image: '/projects/ssm-website.png',
-        link: 'https://ultoxy.pythonanywhere.com/',
-        summary: 'Multi-service customer intake platform built for rapid onboarding, service discovery, and operations.',
-        tech: ['Service Gateway', 'Responsive Design', 'Django'],
-      },
-    ],
-  },
-]
-
-const INDUSTRY_VERTICALS = RAW_INDUSTRY_VERTICALS.map((cat) => ({
-  ...cat,
-  projects: cat.projects.map((p) => ({
-    ...p,
-    image: resolveAsset(p.image),
-  })),
-}))
-
 // Technical Rigor Pillars (Multicolor 4 Architecture Systems)
 const RIGOR_STANDARDS = [
   {
@@ -611,10 +495,10 @@ const RIGOR_STANDARDS = [
 ]
 
 export default function Projects() {
+  const location = useLocation()
   const [[activeTrackIdx, trackDirection], setTrackState] = useState([0, 0])
   const [activeArtifactFocus, setActiveArtifactFocus] = useState('center') // 'left' | 'center' | 'right'
   const [activeModuleIdx, setActiveModuleIdx] = useState(0)
-  const [activeVerticalIdx, setActiveVerticalIdx] = useState(0)
   const [activeFilter, setActiveFilter] = useState('all')
   const [searchQuery, setSearchQuery] = useState('')
   const [isDesktop, setIsDesktop] = useState(
@@ -629,11 +513,22 @@ export default function Projects() {
     return () => window.removeEventListener('resize', handleResize)
   }, [])
 
+  // Scroll smoothly to anchored section when navigating with hash (e.g. #android-applications)
+  useEffect(() => {
+    if (!location.hash) return
+    const targetId = location.hash.replace('#', '')
+    const el = document.getElementById(targetId)
+    if (el) {
+      setTimeout(() => {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      }, 80)
+    }
+  }, [location.hash])
+
   const changeTrack = (newIdx) => {
     if (newIdx === activeTrackIdx) return
     const dir = newIdx > activeTrackIdx ? 1 : -1
     setTrackState([newIdx, dir])
-    setActiveVerticalIdx(newIdx)
   }
 
   // 3D Pointer Parallax for the Constellation Stage
@@ -658,7 +553,6 @@ export default function Projects() {
 
   const currentTrack = EXHIBITION_TRACKS[activeTrackIdx]
   const currentModule = ULTRACOACH_MODULES[activeModuleIdx]
-  const currentVertical = INDUSTRY_VERTICALS[activeVerticalIdx]
 
   // Filtered portfolio list
   const filteredProjects = portfolioProjects.filter((item) => {
@@ -716,7 +610,7 @@ export default function Projects() {
               <span className="prj-beacon-dot" />
               <span>SELECTED WORKS / DIGITAL ENGINEERING</span>
               <span className="prj-eyebrow-sep">/</span>
-              <span className="prj-eyebrow-meta">13+ PRODUCTION DEPLOYMENTS</span>
+              <span className="prj-eyebrow-meta">17+ PRODUCTION DEPLOYMENTS</span>
             </div>
           </motion.div>
 
@@ -741,7 +635,7 @@ export default function Projects() {
                 <ArrowUpRight size={17} />
               </Link>
               <a href="#all-projects" className="prj-btn-secondary">
-                <span>Explore All 13+ Works</span>
+                <span>Explore All 17+ Works</span>
                 <ArrowDown size={16} />
               </a>
             </div>
@@ -762,7 +656,8 @@ export default function Projects() {
               <span className="prj-hud-coord">SYS.COORDINATE // 3D-STAGE-0{activeTrackIdx + 1}</span>
               <span className="prj-hud-status">
                 <span className="prj-hud-pulse" />
-                ACTIVE TRACK: {currentTrack.code} / 04 — {currentTrack.label}
+                ACTIVE TRACK: {currentTrack.code} /{' '}
+                {String(EXHIBITION_TRACKS.length).padStart(2, '0')} — {currentTrack.label}
               </span>
               <span className="prj-hud-mode">3D PERSPECTIVE: 1400PX</span>
             </div>
@@ -1261,116 +1156,7 @@ export default function Projects() {
       </section>
 
       {/* ===================================================================
-          NEW SECTION: INDUSTRY VERTICAL MATRIX
-          =================================================================== */}
-      <section className="prj-verticals-section" id="industry-matrix">
-        <div className="container">
-          <motion.div
-            className="prj-verticals-header"
-            initial={{ opacity: 0, y: 22 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
-          >
-            <div className="prj-eyebrow-pill" style={{ marginBottom: '0.85rem' }}>
-              <Layers size={13} />
-              <span>INDUSTRY ARCHITECTURES • 4 SPECIALIZED SECTORS</span>
-            </div>
-            <h2 className="prj-grid-title">
-              Specialized Software Engineered By Domain
-            </h2>
-            <p className="prj-grid-subtitle">
-              Explore how Ultoxy crafts bespoke architectures tailored to the exact
-              workflows, compliances, and scaling requirements of each industry.
-            </p>
-          </motion.div>
-
-          {/* Vertical Selector Tabs */}
-          <div className="prj-verticals-tabs" role="tablist">
-            {INDUSTRY_VERTICALS.map((vert, idx) => {
-              const IconComp = vert.icon
-              const isActive = idx === activeVerticalIdx
-              return (
-                <button
-                  key={vert.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  className={`prj-vertical-btn ${isActive ? 'is-active' : ''}`}
-                  onClick={() => setActiveVerticalIdx(idx)}
-                >
-                  <IconComp size={16} />
-                  <span>{vert.name}</span>
-                  <span className="prj-filter-count">{vert.badge}</span>
-                </button>
-              )
-            })}
-          </div>
-
-          {/* Active Vertical Cards Grid */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentVertical.id}
-              className="prj-vertical-grid"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -16 }}
-              transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
-            >
-              {currentVertical.projects.map((item) => (
-                <div key={item.title} className="prj-vertical-card">
-                  <div className="prj-vertical-thumb-box">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className="prj-vertical-thumb"
-                      loading="lazy"
-                    />
-                  </div>
-
-                  <div className="prj-vertical-content">
-                    <div>
-                      <span className="prj-vertical-kicker">{item.category}</span>
-                      <h4 className="prj-vertical-name">{item.title}</h4>
-                      <p className="prj-vertical-summary">{item.summary}</p>
-                    </div>
-
-                    <div className="prj-vertical-link-row">
-                      {item.link ? (
-                        <a
-                          href={item.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="prj-vertical-btn-link"
-                        >
-                          <span>Visit System</span>
-                          <ExternalLink size={13} />
-                        </a>
-                      ) : (
-                        <span className="prj-vertical-btn-link" style={{ opacity: 0.65 }}>
-                          <span>Internal ERP</span>
-                          <Lock size={12} />
-                        </span>
-                      )}
-
-                      <Link
-                        to={`/contact?project=${encodeURIComponent(item.title)}`}
-                        className="prj-inquire-link"
-                      >
-                        <span>Inquire</span>
-                        <ArrowUpRight size={12} />
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </motion.div>
-          </AnimatePresence>
-        </div>
-      </section>
-
-      {/* ===================================================================
-          SECTION 3: COMPLETE 13+ PRODUCTION PORTFOLIO GRID & SEARCH
+          SECTION 3: COMPLETE 17+ PRODUCTION PORTFOLIO GRID & SEARCH
           =================================================================== */}
       <section className="prj-filter-section" id="all-projects">
         <div className="container">
@@ -1407,6 +1193,16 @@ export default function Projects() {
                 <span>Enterprise ERP &amp; SaaS</span>
                 <span className="prj-filter-count">{filterCounts.erp}</span>
               </button>
+              <a href="#android-applications" className="prj-filter-tab prj-android-jump-tab">
+                <Smartphone size={13} />
+                <span>Android Apps</span>
+                <span className="prj-filter-count">{androidApplications.length}</span>
+              </a>
+              <a href="#desktop-software" className="prj-filter-tab prj-android-jump-tab">
+                <Monitor size={13} />
+                <span>Desktop Software</span>
+                <span className="prj-filter-count">1</span>
+              </a>
             </div>
 
             {/* Keyword Search Box */}
@@ -1414,7 +1210,7 @@ export default function Projects() {
               <Search size={15} className="prj-search-icon" />
               <input
                 type="text"
-                placeholder="Search 13+ projects by keyword, tech, or industry..."
+                placeholder="Search 17+ projects by keyword, tech, or industry..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="prj-search-input"
@@ -1502,6 +1298,123 @@ export default function Projects() {
           </div>
         </div>
       </section>
+
+      {/* ===================================================================
+          SECTION 3.5: ANDROID APPLICATIONS SUITE (PROJECTS PAGE ONLY)
+          Clicking any app thumbnail opens its detail page with screenshots & concise features.
+          =================================================================== */}
+      <section className="prj-android-section" id="android-applications">
+        <div className="container">
+          <motion.div
+            className="prj-android-header"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
+          >
+            <div className="prj-eyebrow-row">
+              <div className="prj-eyebrow-pill">
+                <span className="prj-beacon-dot" />
+                <span>MOBILE ENGINEERING // ANDROID SUITE</span>
+                <span className="prj-eyebrow-sep">/</span>
+                <span className="prj-eyebrow-meta">
+                  {androidApplications.length}{' '}
+                  {androidApplications.length === 1 ? 'APPLICATION' : 'APPLICATIONS'}
+                </span>
+              </div>
+            </div>
+            <h2 className="prj-spotlight-title">
+              Android <span className="prj-headline-gradient">Applications</span> Showcase
+            </h2>
+            <p className="prj-spotlight-lead" style={{ margin: '0 auto' }}>
+              Click an application thumbnail to view mobile screenshots and key features.
+            </p>
+          </motion.div>
+
+          <div
+            className={`prj-android-grid ${
+              androidApplications.length === 1
+                ? 'prj-android-grid--single'
+                : androidApplications.length === 2 ||
+                    androidApplications.length === 4
+                  ? 'prj-android-grid--two'
+                  : ''
+            }`}
+          >
+            {androidApplications.map((app, idx) => (
+              <motion.article
+                key={app.id}
+                className={`prj-android-card prj-android-${app.accentTheme}`}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{
+                  duration: 0.48,
+                  delay: (idx % 3) * 0.08,
+                  ease: EASE_OUT_EXPO,
+                }}
+              >
+                <Link
+                  to={`/projects/android/${app.slug}`}
+                  className="prj-android-card-link"
+                  aria-label={`Open ${app.name} details, screenshots, and features`}
+                >
+                  {/* Main App Thumbnail (Portrait Phone Mockup Stage) */}
+                  <div className="prj-android-thumb-wrap">
+                    <div className="prj-android-phone-thumb-frame">
+                      <img
+                        src={app.thumbnail}
+                        alt={`${app.name} dashboard main thumbnail`}
+                        className="prj-android-thumb"
+                        loading="lazy"
+                      />
+                    </div>
+                    <span className="prj-android-type-badge">
+                      <Smartphone size={11} />
+                      <span>{app.platform}</span>
+                    </span>
+                    <span className="prj-android-hover-pill">
+                      <span>View App Details</span>
+                      <ArrowUpRight size={13} />
+                    </span>
+                  </div>
+
+                  {/* Card Info */}
+                  <div className="prj-android-body">
+                    <div className="prj-android-meta-top">
+                      <span className="prj-android-cat">{app.category}</span>
+                      <span className="prj-android-stats-chip">
+                        {app.screenshots.length} Screens • {app.features.length} Features
+                      </span>
+                    </div>
+                    <h3 className="prj-android-title">{app.name}</h3>
+                    <p className="prj-android-desc">{app.shortDesc}</p>
+
+                    <div className="prj-android-footer">
+                      <div className="prj-card-tags-row" style={{ marginBottom: 0 }}>
+                        {app.techStack.slice(0, 3).map((tag) => (
+                          <span key={tag} className="prj-card-tag">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                      <span className="prj-android-cta-arrow">
+                        <span>Explore</span>
+                        <ArrowUpRight size={14} />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===================================================================
+          SECTION 3.6: FLAGSHIP DESKTOP SOFTWARE (DONGRE HOSPITAL HR & PAYROLL)
+          =================================================================== */}
+      <DesktopSoftwareShowcase />
 
       {/* ===================================================================
           SECTION 4: TECHNICAL RIGOR & PRODUCTION STANDARDS (MULTICOLOR 3D CARDS)
