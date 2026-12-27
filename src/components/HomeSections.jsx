@@ -15,7 +15,10 @@ import {
   ArrowUpRight,
   ArrowRight,
   Sparkles,
-  Move3d,
+  Play,
+  Pause,
+  Volume2,
+  VolumeX,
   Layers,
   Database,
   Server,
@@ -204,34 +207,15 @@ const stageSlideRightVariants = {
   },
 }
 
-export default function HomeSections({
-  aboutAnchorRef,
-  servicesAnchorRef,
-  activeAboutIdx: controlledAboutIdx,
-  onSelectAbout,
-  activeServiceIdx: controlledServiceIdx,
-  onSelectService,
-  stagePointerHandlers,
-}) {
-  /* Section 2: Interactive About Pillar Selection */
-  const [localAboutIdx, setLocalAboutIdx] = useState(0)
-  const activeAboutIdx =
-    typeof controlledAboutIdx === 'number' ? controlledAboutIdx : localAboutIdx
-  const selectAboutPillar = (idx) => {
-    if (onSelectAbout) onSelectAbout(idx)
-    else setLocalAboutIdx(idx)
-  }
+export default function HomeSections() {
+  /* Section 2: Interactive About Pillar Selection & Video Player */
+  const [activeAboutIdx, setActiveAboutIdx] = useState(0)
+  const videoRef = useRef(null)
+  const [isPlaying, setIsPlaying] = useState(true)
+  const [isMuted, setIsMuted] = useState(true)
 
   /* Section 3: Interactive Master-Detail Service Studio State */
-  const [localServiceIdx, setLocalServiceIdx] = useState(0)
-  const activeServiceIdx =
-    typeof controlledServiceIdx === 'number'
-      ? controlledServiceIdx
-      : localServiceIdx
-  const selectServicePractice = (idx) => {
-    if (onSelectService) onSelectService(idx)
-    else setLocalServiceIdx(idx)
-  }
+  const [activeServiceIdx, setActiveServiceIdx] = useState(0)
 
   /* Section 4: Tech Stack Filter State */
   const [activeTechFilter, setActiveTechFilter] = useState('All')
@@ -259,6 +243,23 @@ export default function HomeSections({
     }, 6800)
     return () => clearInterval(timer)
   }, [isSpotlightPaused])
+
+  const toggleVideoPlay = () => {
+    if (!videoRef.current) return
+    if (videoRef.current.paused) {
+      videoRef.current.play()
+      setIsPlaying(true)
+    } else {
+      videoRef.current.pause()
+      setIsPlaying(false)
+    }
+  }
+
+  const toggleVideoMute = () => {
+    if (!videoRef.current) return
+    videoRef.current.muted = !videoRef.current.muted
+    setIsMuted(videoRef.current.muted)
+  }
 
   const filteredTech =
     activeTechFilter === 'All'
@@ -392,7 +393,7 @@ export default function HomeSections({
             variants={sectionHeaderVariants}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.04 }}
+            viewport={{ once: false, amount: 0.25, margin: '-40px' }}
           >
             <motion.div className="sec-eyebrow" variants={headerChildVariants}>
               <Sparkles size={14} className="sec-eyebrow-icon" />
@@ -415,7 +416,7 @@ export default function HomeSections({
               variants={gridStaggerVariants}
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true, amount: 0.08 }}
+              viewport={{ once: false, amount: 0.18, margin: '-40px' }}
             >
               {aboutFeatures.map((feat, idx) => {
                 const IconComp = ABOUT_ICON_MAP[feat.icon] || Code2
@@ -434,8 +435,8 @@ export default function HomeSections({
                       '--strip-accent': palette.accent,
                       '--strip-gradient': palette.gradient,
                     }}
-                    onMouseEnter={() => selectAboutPillar(idx)}
-                    onClick={() => selectAboutPillar(idx)}
+                    onMouseEnter={() => setActiveAboutIdx(idx)}
+                    onClick={() => setActiveAboutIdx(idx)}
                   >
                     <div className="about-strip-main">
                       <span className="about-strip-num">0{idx + 1}</span>
@@ -461,35 +462,53 @@ export default function HomeSections({
               variants={stageSlideRightVariants}
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true, amount: 0.08 }}
+              viewport={{ once: false, amount: 0.2, margin: '-40px' }}
             >
               <div className="about-cinema-card">
                 <div className="about-cinema-topbar">
                   <div className="about-cinema-status">
                     <span className="cinema-pulse-dot" />
-                    <span>ACT 02 / 03 • EXPLODED ARCHITECTURE</span>
+                    <span>ULTOXY ENGINEERING STUDIO • PUNE</span>
                   </div>
-                  <div className="about-cinema-layer-pill">
-                    <span>
-                      LAYER 0{activeAboutIdx + 1} •{' '}
-                      {aboutFeatures[activeAboutIdx]?.title}
-                    </span>
+                  <div className="about-cinema-controls">
+                    <button
+                      type="button"
+                      onClick={toggleVideoPlay}
+                      className="cinema-ctrl-btn"
+                      aria-label={isPlaying ? 'Pause video' : 'Play video'}
+                    >
+                      {isPlaying ? <Pause size={14} /> : <Play size={14} />}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={toggleVideoMute}
+                      className="cinema-ctrl-btn"
+                      aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+                    >
+                      {isMuted ? <VolumeX size={14} /> : <Volume2 size={14} />}
+                    </button>
                   </div>
                 </div>
 
-                {/* Live 3D Anchor Bay for Act II Transformed Hardware */}
-                <div
-                  id="about-3d-anchor"
-                  ref={aboutAnchorRef}
-                  className="about-3d-anchor"
-                  {...(stagePointerHandlers || {})}
-                >
-                  <div className="about-3d-grid" aria-hidden="true" />
-                  <div className="about-3d-pedestal-glow" aria-hidden="true" />
-                  <span className="about-3d-drag-badge">
-                    <Move3d size={12} />
-                    <span>3D Architecture Layer</span>
-                  </span>
+                <div className="about-cinema-viewport">
+                  <video
+                    className="about-cinema-backdrop"
+                    src="/videos/about_intro.mp4"
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    aria-hidden="true"
+                  />
+                  <video
+                    ref={videoRef}
+                    className="about-cinema-video"
+                    src="/videos/about_intro.mp4"
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                  />
                 </div>
 
                 <motion.div
@@ -542,7 +561,7 @@ export default function HomeSections({
             variants={sectionHeaderVariants}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.04 }}
+            viewport={{ once: false, amount: 0.25, margin: '-40px' }}
           >
             <motion.div className="sec-eyebrow" variants={headerChildVariants}>
               <Layers size={14} className="sec-eyebrow-icon" />
@@ -562,7 +581,7 @@ export default function HomeSections({
             className="service-command-studio"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.02 }}
+            viewport={{ once: false, amount: 0.16, margin: '-40px' }}
             transition={{ duration: 0.62, ease: EASE_OUT_EXPO }}
             style={{
               '--srv-accent': currentServicePalette.accent,
@@ -578,7 +597,7 @@ export default function HomeSections({
               variants={gridStaggerVariants}
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true, amount: 0.08 }}
+              viewport={{ once: false, amount: 0.2 }}
             >
               {serviceCategories.map((srv, index) => {
                 const IconComp = SERVICE_ICON_MAP[srv.iconType] || Globe
@@ -600,8 +619,8 @@ export default function HomeSections({
                       '--tab-accent': palette.accent,
                       '--tab-gradient': palette.gradient,
                     }}
-                    onClick={() => selectServicePractice(index)}
-                    onMouseEnter={() => selectServicePractice(index)}
+                    onClick={() => setActiveServiceIdx(index)}
+                    onMouseEnter={() => setActiveServiceIdx(index)}
                   >
                     <span className="rail-tab-icon">
                       <IconComp size={19} />
@@ -622,123 +641,99 @@ export default function HomeSections({
               variants={stageSlideRightVariants}
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true, amount: 0.06 }}
+              viewport={{ once: false, amount: 0.2 }}
             >
-              <div className="service-stage-body-split">
-                <div className="service-stage-left-col">
-                  <AnimatePresence initial={false} mode="wait">
-                    <motion.div
-                      key={currentService.id}
-                      className="service-stage-inner"
-                      initial={{ opacity: 0, y: 12 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -12 }}
-                      transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
-                    >
-                      <div className="service-stage-header">
-                        <div className="service-stage-badge-group">
-                          <div className="service-stage-icon">
-                            <ActiveServiceIcon size={24} />
-                          </div>
-                          <div>
-                            <span className="service-stage-kicker">
-                              PRACTICE 0{activeServiceIdx + 1} •{' '}
-                              {currentService.shortTitle.toUpperCase()}
-                            </span>
-                            <h3 className="service-stage-title">
-                              {currentService.title}
-                            </h3>
-                          </div>
-                        </div>
-
-                        <div className="service-stage-metric">
-                          <strong>
-                            {typeof currentService.metrics === 'object'
-                              ? currentService.metrics.value
-                              : currentService.metrics}
-                          </strong>
-                          <span>
-                            {typeof currentService.metrics === 'object'
-                              ? currentService.metrics.label
-                              : 'Verified Benchmark'}
-                          </span>
-                        </div>
-                      </div>
-
-                      <p className="service-stage-desc">
-                        {currentService.description}
-                      </p>
-
-                      {/* 2x2 Architectural Deliverables Matrix */}
-                      <div className="service-deliverables-matrix">
-                        {currentService.deliverables.map((item, idx) => (
-                          <motion.div
-                            key={item}
-                            className="deliverable-node-card"
-                            initial={{ opacity: 0, y: 16, scale: 0.96 }}
-                            animate={{ opacity: 1, y: 0, scale: 1 }}
-                            transition={{
-                              duration: 0.38,
-                              delay: idx * 0.06,
-                              ease: EASE_OUT_EXPO,
-                            }}
-                          >
-                            <span className="deliverable-node-num">
-                              0{idx + 1}
-                            </span>
-                            <CheckCircle2
-                              size={16}
-                              className="deliverable-node-check"
-                            />
-                            <span className="deliverable-node-text">{item}</span>
-                          </motion.div>
-                        ))}
-                      </div>
-
-                      {/* Bottom Stack Pills & Action CTA */}
-                      <div className="service-stage-footer">
-                        <div className="service-stack-pills">
-                          {(SERVICE_STACK_MAP[currentService.slug] || []).map(
-                            (tech) => (
-                              <span key={tech} className="service-stack-chip">
-                                {tech}
-                              </span>
-                            )
-                          )}
-                        </div>
-
-                        <Link
-                          to={`/services?category=${currentService.slug}`}
-                          className="service-stage-cta"
-                        >
-                          <span>Explore {currentService.shortTitle}</span>
-                          <ArrowUpRight size={16} />
-                        </Link>
-                      </div>
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
-
-                {/* Persistent Act III Destination 3D Hardware Pedestal */}
-                <div
-                  id="services-3d-anchor"
-                  ref={servicesAnchorRef}
-                  className="service-3d-anchor"
-                  {...(stagePointerHandlers || {})}
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={currentService.id}
+                  className="service-stage-inner"
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
                 >
-                  <div className="service-3d-top-pill">
-                    <span className="cinema-pulse-dot" />
-                    <span>
-                      ACT 03 / 03 • {currentService.shortTitle.toUpperCase()} 3D
-                    </span>
+                  <div className="service-stage-header">
+                    <div className="service-stage-badge-group">
+                      <div className="service-stage-icon">
+                        <ActiveServiceIcon size={26} />
+                      </div>
+                      <div>
+                        <span className="service-stage-kicker">
+                          PRACTICE 0{activeServiceIdx + 1} •{' '}
+                          {currentService.shortTitle.toUpperCase()}
+                        </span>
+                        <h3 className="service-stage-title">
+                          {currentService.title}
+                        </h3>
+                      </div>
+                    </div>
+
+                    <div className="service-stage-metric">
+                      <strong>
+                        {typeof currentService.metrics === 'object'
+                          ? currentService.metrics.value
+                          : currentService.metrics}
+                      </strong>
+                      <span>
+                        {typeof currentService.metrics === 'object'
+                          ? currentService.metrics.label
+                          : 'Verified Benchmark'}
+                      </span>
+                    </div>
                   </div>
-                  <div className="service-3d-ring" aria-hidden="true" />
-                  <span className="about-3d-drag-badge">
-                    <Move3d size={12} />
-                    <span>Orbit Device</span>
-                  </span>
-                </div>
-              </div>
+
+                  <p className="service-stage-desc">
+                    {currentService.description}
+                  </p>
+
+                  {/* 2x2 Architectural Deliverables Matrix */}
+                  <div className="service-deliverables-matrix">
+                    {currentService.deliverables.map((item, idx) => (
+                      <motion.div
+                        key={item}
+                        className="deliverable-node-card"
+                        initial={{ opacity: 0, y: 16, scale: 0.96 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        transition={{
+                          duration: 0.38,
+                          delay: idx * 0.06,
+                          ease: EASE_OUT_EXPO,
+                        }}
+                      >
+                        <span className="deliverable-node-num">
+                          0{idx + 1}
+                        </span>
+                        <CheckCircle2
+                          size={16}
+                          className="deliverable-node-check"
+                        />
+                        <span className="deliverable-node-text">{item}</span>
+                      </motion.div>
+                    ))}
+                  </div>
+
+                  {/* Bottom Stack Pills & Action CTA */}
+                  <div className="service-stage-footer">
+                    <div className="service-stack-pills">
+                      {(SERVICE_STACK_MAP[currentService.slug] || []).map(
+                        (tech) => (
+                          <span key={tech} className="service-stack-chip">
+                            {tech}
+                          </span>
+                        )
+                      )}
+                    </div>
+
+                    <Link
+                      to={`/services?category=${currentService.slug}`}
+                      className="service-stage-cta"
+                    >
+                      <span>Explore {currentService.shortTitle}</span>
+                      <ArrowUpRight size={16} />
+                    </Link>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
             </motion.div>
           </motion.div>
         </div>
@@ -755,7 +750,7 @@ export default function HomeSections({
             variants={sectionHeaderVariants}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.04 }}
+            viewport={{ once: false, amount: 0.25, margin: '-40px' }}
           >
             <motion.div className="sec-eyebrow" variants={headerChildVariants}>
               <Cpu size={14} className="sec-eyebrow-icon" />
@@ -866,7 +861,7 @@ export default function HomeSections({
             variants={sectionHeaderVariants}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.04 }}
+            viewport={{ once: false, amount: 0.25, margin: '-40px' }}
           >
             <motion.div className="sec-eyebrow" variants={headerChildVariants}>
               <Rocket size={14} className="sec-eyebrow-icon" />
@@ -1144,7 +1139,7 @@ export default function HomeSections({
             variants={sectionHeaderVariants}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.04 }}
+            viewport={{ once: false, amount: 0.25, margin: '-40px' }}
           >
             <motion.div className="sec-eyebrow" variants={headerChildVariants}>
               <Zap size={14} className="sec-eyebrow-icon" />
@@ -1243,7 +1238,7 @@ export default function HomeSections({
             variants={sectionHeaderVariants}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.04 }}
+            viewport={{ once: false, amount: 0.25, margin: '-40px' }}
           >
             <motion.div className="sec-eyebrow" variants={headerChildVariants}>
               <Star size={14} className="sec-eyebrow-icon" />

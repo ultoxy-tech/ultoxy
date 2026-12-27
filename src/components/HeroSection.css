@@ -28,7 +28,7 @@
   min-height: calc(100vh - var(--header-total-height));
   display: flex;
   align-items: center;
-  padding: clamp(1.5rem, 3vw, 2.75rem) 0 clamp(1.8rem, 3.2vw, 2.75rem);
+  padding: clamp(2.5rem, 5vw, 4.5rem) 0 clamp(3rem, 5vw, 4.5rem);
   overflow: hidden;
 }
 
@@ -116,7 +116,7 @@
   max-width: 100%;
   display: flex;
   flex-direction: column;
-  gap: clamp(1.5rem, 2.8vw, 2.5rem);
+  gap: clamp(2.5rem, 4.5vw, 4rem);
 }
 
 .hero__main-grid {
@@ -439,29 +439,7 @@
   transform: translate(2px, -2px);
 }
 
-/* ==================== 4. RIGHT STAGE: INTERACTIVE SCULPTURAL 3D CANVAS ANCHOR ==================== */
-.ultoxy-home-root {
-  position: relative;
-  width: 100%;
-  overflow-x: clip;
-}
-
-.home-3d-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: 7;
-  transition: opacity 120ms linear;
-}
-
-.hero__copy-col,
-.hero__metrics-bar {
-  position: relative;
-  z-index: 10;
-}
-
+/* ==================== 4. RIGHT STAGE: INTERACTIVE 3D HOLOGRAPHIC DECK ==================== */
 .hero__visual-col {
   position: relative;
   perspective: 1200px;
@@ -473,244 +451,30 @@
   min-width: 0;
 }
 
-.hero__spatial-stage {
+.hero__stage-3d {
   position: relative;
   width: 100%;
-  max-width: 580px;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+  max-width: 540px;
+  min-width: 0;
+  transform-style: preserve-3d;
 }
 
-.hero__spatial-topbar {
-  position: relative;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-}
-
-.hero__spatial-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.34rem 0.85rem;
-  border-radius: var(--radius-full);
-  background: var(--bg-glass-card);
-  border: 1px solid var(--border-brand);
-  backdrop-filter: blur(12px);
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--text-secondary);
-}
-
-.hero__spatial-drag-hint {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.32rem 0.75rem;
-  border-radius: var(--radius-full);
-  background: var(--bg-glass-card);
-  border: 1px solid var(--border-subtle);
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  font-weight: 600;
-  color: var(--text-muted);
-}
-
-.hero__3d-anchor {
-  position: relative;
-  width: 100%;
-  height: clamp(350px, 38vw, 455px);
-  cursor: grab;
-  touch-action: pan-y;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.hero__3d-anchor:active {
-  cursor: grabbing;
-}
-
-/* Multi-Color Animated Aura Behind Open-Air 3D Hardware */
+/* Multi-Color Animated Aura Behind 3D Deck */
 .hero__stage-halo {
   position: absolute;
-  inset: 14% 12%;
-  border-radius: 50%;
+  inset: -12px;
+  border-radius: 32px;
   background: var(--gradient-multicolor-flow);
   background-size: 260% 260%;
   animation: gradientAuroraFlow 7s ease infinite;
-  opacity: 0.2;
-  filter: blur(52px);
+  opacity: 0.22;
+  filter: blur(26px);
   z-index: 0;
   pointer-events: none;
 }
 
 [data-theme='dark'] .hero__stage-halo {
   opacity: 0.32;
-}
-
-@keyframes pedestalSpin {
-  0% {
-    transform: rotateX(74deg) rotateZ(0deg);
-  }
-  100% {
-    transform: rotateX(74deg) rotateZ(360deg);
-  }
-}
-
-.hero__orbital-pedestal {
-  position: absolute;
-  bottom: -6%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 82%;
-  height: 180px;
-  perspective: 600px;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.hero__pedestal-ring {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  border-radius: 50%;
-  border: 1.5px dashed rgba(37, 99, 235, 0.28);
-  animation: pedestalSpin 26s linear infinite;
-}
-
-.hero__pedestal-ring--outer {
-  width: 100%;
-  height: 260px;
-}
-
-.hero__pedestal-ring--inner {
-  width: 72%;
-  height: 190px;
-  border-style: solid;
-  border-color: rgba(0, 255, 198, 0.28);
-  animation-direction: reverse;
-  animation-duration: 18s;
-}
-
-[data-theme='dark'] .hero__pedestal-ring--outer {
-  border-color: rgba(56, 189, 248, 0.3);
-}
-
-/* Bottom Compact Telemetry Strip */
-.hero__spatial-dock {
-  position: relative;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.85rem;
-  flex-wrap: wrap;
-  padding: 0.72rem 1rem;
-  border-radius: 18px;
-  background: var(--bg-glass-card);
-  border: 1px solid var(--border-brand);
-  backdrop-filter: blur(16px);
-  box-shadow: var(--shadow-sm);
-}
-
-.hero__spatial-module {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  min-width: 0;
-}
-
-.hero__spatial-mod-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: var(--gradient-multicolor-flow);
-  background-size: 250% 250%;
-  animation: gradientAuroraFlow 6s ease infinite;
-  color: #ffffff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.hero__spatial-mod-text {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.hero__spatial-mod-text strong {
-  font-family: var(--font-display);
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.hero__spatial-mod-text span {
-  font-size: 0.7rem;
-  color: var(--text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.hero__spatial-right {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  margin-left: auto;
-}
-
-.hero__spatial-kpi {
-  display: flex;
-  flex-direction: column;
-  text-align: right;
-  line-height: 1.1;
-}
-
-.hero__spatial-kpi strong {
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 800;
-}
-
-.hero__spatial-kpi span {
-  font-family: var(--font-mono);
-  font-size: 0.56rem;
-  color: var(--text-muted);
-}
-
-.hero__scroll-morph-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.38rem 0.75rem;
-  border-radius: var(--radius-full);
-  background: var(--gradient-multicolor-flow);
-  background-size: 250% 250%;
-  animation: gradientAuroraFlow 6s ease infinite;
-  color: #ffffff;
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  font-weight: 700;
-  flex-shrink: 0;
-  transition: transform var(--transition-fast);
-}
-
-.hero__scroll-morph-pill:hover {
-  transform: translateY(2px);
-  color: #ffffff;
 }
 
 /* Main Glassmorphic Deck Card */
@@ -1042,7 +806,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  padding: 0;
+  padding: 0 1.4rem 1.1rem;
 }
 
 .hero__deck-nav-dot {
@@ -1238,12 +1002,8 @@
     justify-content: center;
   }
 
-  .hero__spatial-stage {
+  .hero__stage-3d {
     max-width: 560px;
-  }
-
-  .hero__3d-anchor {
-    height: clamp(320px, 52vw, 410px);
   }
 
   .hero__metrics-bar {
@@ -1318,35 +1078,79 @@
     justify-content: center;
   }
 
-  .hero__3d-anchor {
-    height: 290px;
+  .hero__float-card {
+    display: none;
   }
 
-  .hero__orbital-pedestal {
-    width: 90%;
-    height: 140px;
+  .hero__deck-topbar {
+    padding: 0.7rem 0.95rem;
   }
 
-  .hero__pedestal-ring--outer {
-    height: 190px;
+  .hero__deck-status {
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
   }
 
-  .hero__pedestal-ring--inner {
-    height: 140px;
+  .hero__deck-body {
+    padding: 1rem;
   }
 
-  .hero__spatial-dock {
-    padding: 0.72rem 0.85rem;
+  .hero__module-header {
+    flex-wrap: wrap;
+    gap: 0.75rem;
   }
 
-  .hero__spatial-right {
+  .hero__module-icon-box {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+  }
+
+  .hero__module-title {
+    font-size: 1rem;
+  }
+
+  .hero__module-sub {
+    font-size: 0.72rem;
+    white-space: normal;
+    line-height: 1.35;
+  }
+
+  .hero__module-metric {
     width: 100%;
+    display: flex;
+    align-items: baseline;
     justify-content: space-between;
-    margin-left: 0;
+    padding-top: 0.45rem;
+    border-top: 1px solid var(--border-subtle);
   }
 
-  .hero__spatial-kpi {
-    text-align: left;
+  .hero__visualizer {
+    height: 112px;
+    padding: 0.75rem 0.75rem 0.5rem;
+  }
+
+  .hero__visualizer-bars {
+    gap: 0.5rem;
+  }
+
+  .hero__module-tags {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  .hero__module-tag {
+    padding: 0.4rem 0.55rem;
+    font-size: 0.72rem;
+  }
+
+  .hero__module-footer {
+    padding: 0.65rem 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .hero__module-client-name {
+    font-size: 0.74rem;
   }
 
   .hero__metrics-bar {
